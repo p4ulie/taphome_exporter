@@ -32,13 +32,24 @@ spec:
           annotations:
             summary: "A contact ({{`{{ $labels.name }}`}}) has been open for {{ .Values.alerts.contactOpenFor }}."
         - alert: TapHomeRoomTemperature
-          # The usage filter leaves out thermostats, which repeat the room sensors.
-          expr: taphome_temperature_celsius{usage="AirTemperature"} < {{ .Values.alerts.roomTempMin }} or taphome_temperature_celsius{usage="AirTemperature"} > {{ .Values.alerts.roomTempMax }}
+          # The usage filter leaves out thermostats, which repeat the room sensors. A zone in roomTempByZone gets its
+          # own range and is left out of the default one; its regex escapes are doubled for the PromQL string.
+          {{- $sel := "usage=\"AirTemperature\"" }}
+          {{- $zones := .Values.alerts.roomTempByZone | default dict }}
+          {{- $quoted := list }}
+          {{- range $zone := keys $zones | sortAlpha }}{{ $quoted = append $quoted (regexQuoteMeta $zone | replace "\\" "\\\\") }}{{ end }}
+          {{- $default := $sel }}
+          {{- if $quoted }}{{ $default = printf "%s,zone!~\"%s\"" $sel (join "|" $quoted) }}{{ end }}
+          expr: taphome_temperature_celsius{ {{- $default -}} } < {{ .Values.alerts.roomTempMin }} or taphome_temperature_celsius{ {{- $default -}} } > {{ .Values.alerts.roomTempMax }}
+            {{- range $zone := keys $zones | sortAlpha }}
+            {{- $t := get $zones $zone }}
+            {{- $z := printf "%s,zone=\"%s\"" $sel $zone }} or taphome_temperature_celsius{ {{- $z -}} } < {{ $t.min | default $.Values.alerts.roomTempMin }} or taphome_temperature_celsius{ {{- $z -}} } > {{ $t.max | default $.Values.alerts.roomTempMax }}
+            {{- end }}
           for: 30m
           labels:
             severity: warning
           annotations:
-            summary: "Room temperature ({{`{{ $labels.name }}`}}) is outside {{ .Values.alerts.roomTempMin }}-{{ .Values.alerts.roomTempMax }} C."
+            summary: "Room temperature ({{`{{ $labels.name }}`}}) is {{`{{ $value }}`}} C, outside its range."
         - alert: TapHomeHumidityHigh
           expr: taphome_humidity_ratio{usage="AirTemperature"} > {{ .Values.alerts.humidityMax }}
           for: 1h

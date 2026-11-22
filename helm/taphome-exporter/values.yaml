@@ -29,6 +29,8 @@ alerts:
   contactOpenFor: 30m
   roomTempMin: 17
   roomTempMax: 28
+  # Per-zone ranges by TapHome zone name, e.g. {Garáž: {min: 10}}; a missing min or max falls back to the above.
+  roomTempByZone: {}
   humidityMax: 0.7  # a fraction, as the exporter exports it
 
 dashboard:

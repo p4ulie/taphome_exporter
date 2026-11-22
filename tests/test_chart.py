@@ -112,6 +112,18 @@ def test_alert_values_are_tunable():
     assert rules["TapHomeHumidityHigh"]["expr"].endswith("> 0.8")
 
 
+def test_room_temperature_range_per_zone(tmp_path):
+    values = tmp_path / "zones.yaml"
+    values.write_text("prometheusRule: {enabled: true}\nalerts:\n  roomTempByZone:\n    Garáž: {min: 10}\n    Sklad.1: {max: 35}\n",
+                      encoding="utf-8")
+    expr = rules_of(render(*REQUIRED, "-f", str(values)))["TapHomeRoomTemperature"]["expr"]
+    sel = 'taphome_temperature_celsius{usage="AirTemperature"'
+    assert expr == (
+        f'{sel},zone!~"Garáž|Sklad\\\\.1"}} < 17 or {sel},zone!~"Garáž|Sklad\\\\.1"}} > 28'
+        f' or {sel},zone="Garáž"}} < 10 or {sel},zone="Garáž"}} > 28'
+        f' or {sel},zone="Sklad.1"}} < 17 or {sel},zone="Sklad.1"}} > 35')
+
+
 def test_dashboard_with_empty_labels_and_annotations():
     # Helm merges a {} over the defaults, so only null really empties the maps; both must still parse.
     docs = render(*REQUIRED, "--set", "dashboard.enabled=true",
