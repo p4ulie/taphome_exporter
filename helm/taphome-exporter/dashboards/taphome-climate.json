@@ -379,6 +379,10 @@
               {
                 "color": "#8e8e8e",
                 "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
               }
             ]
           },
@@ -388,12 +392,10 @@
               "options": {
                 "0": {
                   "text": "Closed",
-                  "color": "#8e8e8e",
                   "index": 0
                 },
                 "1": {
                   "text": "Open",
-                  "color": "orange",
                   "index": 1
                 }
               }
@@ -446,6 +448,10 @@
               {
                 "color": "#8e8e8e",
                 "value": null
+              },
+              {
+                "color": "blue",
+                "value": 1
               }
             ]
           },
@@ -455,12 +461,10 @@
               "options": {
                 "0": {
                   "text": "Closed",
-                  "color": "#8e8e8e",
                   "index": 0
                 },
                 "1": {
                   "text": "Open",
-                  "color": "blue",
                   "index": 1
                 }
               }
