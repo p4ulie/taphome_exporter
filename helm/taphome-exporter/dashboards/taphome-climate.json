@@ -377,7 +377,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -387,12 +387,14 @@
               "type": "value",
               "options": {
                 "0": {
-                  "text": "Off",
-                  "color": "text"
+                  "text": "Closed",
+                  "color": "#8e8e8e",
+                  "index": 0
                 },
                 "1": {
-                  "text": "On",
-                  "color": "green"
+                  "text": "Open",
+                  "color": "orange",
+                  "index": 1
                 }
               }
             }
@@ -442,7 +444,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -452,12 +454,14 @@
               "type": "value",
               "options": {
                 "0": {
-                  "text": "Off",
-                  "color": "text"
+                  "text": "Closed",
+                  "color": "#8e8e8e",
+                  "index": 0
                 },
                 "1": {
-                  "text": "On",
-                  "color": "green"
+                  "text": "Open",
+                  "color": "blue",
+                  "index": 1
                 }
               }
             }
