@@ -36,7 +36,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "taphome_switch_state{usage=~\"Light.*\"}",
+          "expr": "max without (instance, pod) (taphome_switch_state{usage=~\"Light.*\"})",
           "legendFormat": "{{zone}} {{name}}"
         }
       ],
@@ -101,7 +101,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "taphome_analog_output_desired_value",
+          "expr": "max without (instance, pod) (taphome_analog_output_desired_value)",
           "legendFormat": "{{zone}} {{name}}"
         }
       ],
